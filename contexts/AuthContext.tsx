@@ -10,9 +10,11 @@ import {
     GoogleAuthProvider,
     signInWithEmailAndPassword,
     createUserWithEmailAndPassword,
-    updateProfile
+    updateProfile,
+    signInWithCredential
 } from 'firebase/auth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { GoogleAuth } from '@codetrix-studio/capacitor-google-auth';
 import { auth, googleProvider, db } from '../config/firebase';
 import { UserProfile, UserRole } from '../types';
 import { Capacitor } from '@capacitor/core';
@@ -127,10 +129,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setError(null);
 
         try {
-            // Use signInWithPopup which Capacitor translates into an in-app browser tab
-            // This is much more stable than Redirect on mobile and stays "in-app"
-            console.log('Attempting in-app popup login...');
-            await signInWithPopup(auth, googleProvider);
+            if (Capacitor.isNativePlatform()) {
+                console.log('Attempting native Google login...');
+                const googleUser = await GoogleAuth.signIn();
+                console.log('Native Google login successful', googleUser);
+                const credential = GoogleAuthProvider.credential(googleUser.authentication.idToken);
+                await signInWithCredential(auth, credential);
+            } else {
+                // Use signInWithPopup which Capacitor translates into an in-app browser tab
+                // This is much more stable than Redirect on mobile and stays "in-app"
+                console.log('Attempting in-app popup login...');
+                await signInWithPopup(auth, googleProvider);
+            }
         } catch (error: any) {
             console.error('Sign-in Error:', error);
 
@@ -184,6 +194,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const signOut = async () => {
         try {
             await firebaseSignOut(auth);
+            if (Capacitor.isNativePlatform()) {
+                await GoogleAuth.signOut();
+            }
         } catch (error) {
             console.error('Sign out error:', error);
             throw error;
