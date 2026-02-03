@@ -1,0 +1,7 @@
+{
+  "name": "Mahesh Fabrinox Vehicle Management",
+  "description": "A comprehensive vehicle entry and tracking system for Mahesh Fabrinox Pvt Ltd, allowing security to register vehicle entries via mobile and admins to monitor status via dashboard.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

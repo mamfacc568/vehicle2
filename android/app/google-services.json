@@ -1,0 +1,47 @@
+{
+    "project_info": {
+        "project_number": "528446435084",
+        "project_id": "vehicle-management-50e0a",
+        "storage_bucket": "vehicle-management-50e0a.firebasestorage.app"
+    },
+    "client": [
+        {
+            "client_info": {
+                "mobilesdk_app_id": "1:528446435084:android:9266eca12a9a8444eaa329",
+                "android_client_info": {
+                    "package_name": "com.maheshfabrinox.vehicle"
+                }
+            },
+            "oauth_client": [
+                {
+                    "client_id": "528446435084-ujdpm5ogh6pjn8se01qtql7a1cc5dsnj.apps.googleusercontent.com",
+                    "client_type": 1,
+                    "android_info": {
+                        "package_name": "com.maheshfabrinox.vehicle",
+                        "certificate_hash": "87102c02b2f51ec0d7c4d637dfd43d4370f5774d"
+                    }
+                },
+                {
+                    "client_id": "528446435084-dvdqi2emb7fu5er9f2g1n3fnf7eds47d.apps.googleusercontent.com",
+                    "client_type": 3
+                }
+            ],
+            "api_key": [
+                {
+                    "current_key": "AIzaSyCHyMbrMG8bAnTSRJCIJWmJawkLd4ZdPwM"
+                }
+            ],
+            "services": {
+                "appinvite_service": {
+                    "other_platform_oauth_client": [
+                        {
+                            "client_id": "528446435084-dvdqi2emb7fu5er9f2g1n3fnf7eds47d.apps.googleusercontent.com",
+                            "client_type": 3
+                        }
+                    ]
+                }
+            }
+        }
+    ],
+    "configuration_version": "1"
+}

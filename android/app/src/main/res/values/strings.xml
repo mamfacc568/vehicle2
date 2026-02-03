@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mahesh Fabrinox</string>
+    <string name="title_activity_main">Mahesh Fabrinox</string>
+    <string name="package_name">com.maheshfabrinox.vehicle</string>
+    <string name="custom_url_scheme">com.maheshfabrinox.vehicle</string>
+    <string name="google_login_client_id">528446435084-dvdqi2emb7fu5er9f2g1n3fnf7eds47d.apps.googleusercontent.com</string>
+</resources>

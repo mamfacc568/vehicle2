@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to get user role
+    function getUserRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+    
+    // Helper function to check if user has specific role
+    function hasRole(role) {
+      return isAuthenticated() && getUserRole() == role;
+    }
+    
+    // Helper function to check if user is admin
+    function isAdmin() {
+      return hasRole('admin');
+    }
+    
+    // Users collection
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && request.auth.uid == userId;
+      allow update: if isAdmin();
+      allow delete: if false;
+    }
+    
+    // Vehicles collection (active queue)
+    match /vehicles/{vehicleId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && (hasRole('gate') || hasRole('ops') || isAdmin());
+      allow update: if isAuthenticated() && (hasRole('ops') || isAdmin());
+      allow delete: if isAuthenticated() && (hasRole('ops') || isAdmin());
+    }
+    
+    // History collection (permanent records)
+    match /history/{vehicleId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated() && (hasRole('gate') || hasRole('ops') || isAdmin());
+      allow update: if isAuthenticated() && (hasRole('ops') || hasRole('accounts') || isAdmin());
+      allow delete: if false;
+    }
+    
+    // Companies collection
+    match /companies/{companyId} {
+      allow read: if isAuthenticated();
+      allow create, update, delete: if isAuthenticated() && (hasRole('ops') || isAdmin());
+    }
+    
+    // Settings collection
+    match /settings/{settingId} {
+      allow read: if isAuthenticated();
+      allow update: if isAuthenticated() && (hasRole('gate') || hasRole('ops') || isAdmin());
+      allow create: if isAuthenticated();
+    }
+  }
+}
